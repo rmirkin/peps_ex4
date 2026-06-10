@@ -11,6 +11,7 @@ import danogl.collisions.Layer;
 import pepse.world.Block;
 import pepse.world.Sky;
 import pepse.world.Terrain;
+import pepse.world.daynight.Night;
 
 public class PepseGameManager extends GameManager {
 
@@ -24,21 +25,19 @@ public class PepseGameManager extends GameManager {
         super.initializeGame(imageReader, soundReader,
                 inputListener, windowController);
     
-    
-        
         Vector2 windowDimensions = windowController.getWindowDimensions();
 
         GameObject sky = Sky.create(windowDimensions);
-                
         gameObjects().addGameObject(sky, Layer.BACKGROUND);
 
         Terrain terrain = new Terrain(windowDimensions, 0);
 
-        for (Block block : terrain.createInRange(
-                0,
-                (int) windowDimensions.x())) {
+        for (Block block : terrain.createInRange(0, (int) windowDimensions.x())) {
             gameObjects().addGameObject(block);
         }
+
+        GameObject night = Night.create(windowDimensions, 30);
+        gameObjects().addGameObject(night, Layer.FOREGROUND);
         
     }
 
