@@ -12,6 +12,9 @@ import pepse.world.Block;
 import pepse.world.Sky;
 import pepse.world.Terrain;
 import pepse.world.daynight.Night;
+import pepse.world.daynight.Sun;
+import pepse.world.daynight.SunHalo;
+
 
 public class PepseGameManager extends GameManager {
 
@@ -36,6 +39,12 @@ public class PepseGameManager extends GameManager {
             gameObjects().addGameObject(block);
         }
 
+        GameObject sun = Sun.create(windowDimensions, 30);
+        gameObjects().addGameObject(sun, Layer.BACKGROUND + 1);
+
+        GameObject sunHalo = SunHalo.create(sun);
+        gameObjects().addGameObject(sunHalo, Layer.BACKGROUND);
+        
         GameObject night = Night.create(windowDimensions, 30);
         gameObjects().addGameObject(night, Layer.FOREGROUND);
         
