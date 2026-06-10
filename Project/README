@@ -1,0 +1,14 @@
+rachel, esterel
+id1, id2 // TODO: add names and id's later
+
+Additional Design Decisions
+
+- Sky, Night, Sun, and SunHalo were implemented as factory classes with static create methods that return configured GameObject instances. Since these classes only create and configure objects, inheritance from GameObject was unnecessary.
+
+- Terrain provides a groundHeightAt(x) interface in addition to terrain generation. This allows future systems such as Flora to query terrain height without depending on the terrain implementation details.
+
+- Terrain blocks are aligned to multiples of Block.SIZE to ensure a consistent grid structure.
+
+- The day-night cycle is implemented using Transition objects. Night changes its opacity over time, while the Sun moves in a circular path around the horizon.
+
+- SunHalo is implemented as a separate GameObject that follows the Sun using a component callback rather than an additional Transition.
