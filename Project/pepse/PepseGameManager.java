@@ -5,6 +5,12 @@ import danogl.gui.ImageReader;
 import danogl.gui.SoundReader;
 import danogl.gui.UserInputListener;
 import danogl.gui.WindowController;
+import danogl.util.Vector2;
+import danogl.GameObject;
+import danogl.collisions.Layer;
+import pepse.world.Block;
+import pepse.world.Sky;
+import pepse.world.Terrain;
 
 public class PepseGameManager extends GameManager {
 
@@ -17,6 +23,23 @@ public class PepseGameManager extends GameManager {
 
         super.initializeGame(imageReader, soundReader,
                 inputListener, windowController);
+    
+    
+        
+        Vector2 windowDimensions = windowController.getWindowDimensions();
+
+        GameObject sky = Sky.create(windowDimensions);
+                
+        gameObjects().addGameObject(sky, Layer.BACKGROUND);
+
+        Terrain terrain = new Terrain(windowDimensions, 0);
+
+        for (Block block : terrain.createInRange(
+                0,
+                (int) windowDimensions.x())) {
+            gameObjects().addGameObject(block);
+        }
+        
     }
 
     public static void main(String[] args) {
