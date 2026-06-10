@@ -7,6 +7,9 @@ import danogl.util.Vector2;
 
 import java.awt.Color;
 
+/**
+ * Creates a halo that follows the sun.
+ */
 public class SunHalo {
 
     private static final Color HALO_COLOR =
@@ -14,6 +17,12 @@ public class SunHalo {
 
     private static final float HALO_SIZE = 150;
 
+    /**
+     * Creates a halo object around the sun.
+     *
+     * @param sun sun object to follow.
+     * @return sun halo game object.
+     */
     public static GameObject create(GameObject sun) {
 
         GameObject sunHalo = new GameObject(

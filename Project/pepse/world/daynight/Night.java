@@ -8,10 +8,20 @@ import danogl.components.Transition;
 
 import java.awt.Color;
 
+/**
+ * Creates the night overlay.
+ */
 public class Night {
 
     private static final Float MIDNIGHT_OPACITY = 0.5f;
 
+    /**
+     * Creates a night object that changes opacity during the day cycle.
+     *
+     * @param windowDimensions size of the game window.
+     * @param cycleLength length of one day cycle.
+     * @return night overlay game object.
+     */
     public static GameObject create(Vector2 windowDimensions, float cycleLength) {
         GameObject night = new GameObject(
                 Vector2.ZERO,

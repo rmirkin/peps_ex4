@@ -8,6 +8,9 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Creates blocks for the ground.
+ */
 public class Terrain {
 
     private static final int TERRAIN_DEPTH = 20;
@@ -18,16 +21,36 @@ public class Terrain {
     private final int seed;
     private final float groundHeightAtX0;
 
+    /**
+     * Creates a terrain object for the given window.
+     *
+     * @param windowDimensions size of the game window.
+     * @param seed seed for future terrain generation.
+     */
     public Terrain(Vector2 windowDimensions, int seed) {
         this.windowDimensions = windowDimensions;
         this.seed = seed;
         this.groundHeightAtX0 = windowDimensions.y() * 2 / 3;
     }
 
+    /**
+     * Returns the current ground height at x.
+     *
+     * @param x horizontal position.
+     * @return the ground height at x.
+     */
     public float groundHeightAt(float x) {
+        // TODO: Replace flat terrain with NoiseGenerator-based terrain using the seed.
         return groundHeightAtX0;
     }
 
+    /**
+     * Creates ground blocks in the given range.
+     *
+     * @param minX start of the range.
+     * @param maxX end of the range.
+     * @return list of blocks in the range.
+     */
     public List<Block> createInRange(int minX, int maxX) {
         List<Block> blocks = new ArrayList<>();
 

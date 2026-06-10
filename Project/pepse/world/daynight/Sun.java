@@ -8,9 +8,19 @@ import danogl.components.Transition;
 
 import java.awt.Color;
 
+/**
+ * Creates the moving sun.
+ */
 public class Sun {
     private static final float SUN_SIZE = 100;
 
+    /**
+     * Creates a sun object that moves in a cycle.
+     *
+     * @param windowDimensions size of the game window.
+     * @param cycleLength length of one day cycle.
+     * @return sun game object.
+     */
     public static GameObject create(Vector2 windowDimensions, float cycleLength) {
         GameObject sun = new GameObject(
                 Vector2.ZERO,
