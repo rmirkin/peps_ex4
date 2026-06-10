@@ -1,0 +1,68 @@
+# Ex4 - Project Plan
+Submitted by:
+
+rachel.mirkin
+318159274
+
+esterel.hadad
+322925306
+
+
+## Planned Packages
+
+pepse
+├── PepseGameManager.java
+├── pepse.utils
+│   ├── ColorSupplier
+│   └── NoiseGenerator
+├── pepse.world
+│   ├── Sky.java
+│   ├── Block.java
+│   ├── Terrain.java
+│   └── WorldLayers.java
+├── pepse.world.daynight
+│   ├── Night.java
+│   ├── Sun.java
+│   └── SunHalo.java
+├── pepse.world.avatar
+│   ├── Avatar.java
+│   ├── AvatarState.java
+│   └── EnergyDisplay.java
+└── pepse.world.trees
+    ├── Flora.java
+    ├── Tree.java
+    ├── Trunk.java
+    ├── Leaf.java
+    └── Fruit.java
+
+
+## Main Responsibilities
+
+- 'PepseGameManager' initializes the game, creates the main objects, and adds them to the correct
+  layers.
+- 'Sky', 'Night', 'Sun', and 'SunHalo' create the visual background and day-night cycle objects.
+- 'Terrain' creates ground blocks and provides the ground height for a given x coordinate.
+- 'Block' represents a solid fixed-size game object used for terrain and trunks.
+- 'Avatar' handles player movement, jumping, energy, state changes, and animation.
+- 'EnergyDisplay' shows the avatar's current energy.
+- 'Flora' creates trees in a given X range.
+- 'Tree' creates one tree from trunks, leaves, and fruits.
+- 'Trunk' represents the solid part of a tree.
+- 'Leaf' creates non-solid leaves and gives them wind movement.
+- 'Fruit' handles collision with the avatar, adds energy, disappears, and reappears later.
+
+## Design Choices
+
+- 'Block', 'Avatar', and 'Fruit' will inherit from 'GameObject', because they are game objects with behavior or physics.
+- 'AvatarState' is an enum with the states 'IDLE', 'RUN', and 'JUMP'.
+- 'Avatar' keeps state, input, animation, and energy logic inside one class
+  instead of creating many avatar subclasses. It will follow the supplied 'Platformer.java'.
+- 'Flora' receives a ground-height callback instead of depending directly on 'Terrain'.
+- 'Fruit' receives an energy callback instead of depending directly on 'Avatar'.
+- 'Transition' and 'ScheduledTask' are used as behavior components for movement and timing.
+- Leaves are regular 'GameObject' instances, not 'Block', because they should not collide.
+- Layers are used to avoid unnecessary collision checks. The avatar should collide only with solid ground/trunks and fruits.
+
+
+## UML
+A UML class diagram is attached separately.
